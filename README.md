@@ -1,0 +1,80 @@
+# StatOrigin MCP server
+
+A public, read-only [Model Context Protocol](https://modelcontextprotocol.io) server for [StatOrigin](https://statorigin.org), a free, open archive of industry statistics. Every figure carries its publisher, its report and the sentence it was taken from.
+
+This repository holds documentation and registry metadata only. The server is hosted at **https://statorigin.org/mcp**. Full docs: https://statorigin.org/docs/mcp
+
+## Connect
+
+- URL: `https://statorigin.org/mcp`
+- Transport: Streamable HTTP (stateless JSON mode; `GET` returns 405)
+- Authentication: none (no API key, no OAuth, no session)
+- Protocol versions: 2025-11-25, 2025-06-18, 2025-03-26
+
+### Claude Desktop
+
+Claude Desktop: Settings → Connectors → Add custom connector, URL `https://statorigin.org/mcp`, no authentication. Or via `claude_desktop_config.json` with [`mcp-remote`](https://www.npmjs.com/package/mcp-remote):
+
+```json
+{
+  "mcpServers": {
+    "statorigin": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://statorigin.org/mcp"]
+    }
+  }
+}
+```
+
+### Cursor (`~/.cursor/mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "statorigin": { "url": "https://statorigin.org/mcp" }
+  }
+}
+```
+
+### VS Code (`.vscode/mcp.json`)
+
+```json
+{
+  "servers": {
+    "statorigin": { "type": "http", "url": "https://statorigin.org/mcp" }
+  }
+}
+```
+
+### ChatGPT
+
+Add a remote MCP server with the URL above and no authentication.
+
+### curl
+
+```sh
+curl -s https://statorigin.org/mcp \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+## Tools
+
+All tools are read-only. A call returns at most 20 rows.
+
+| Tool | Argument | Returns |
+|---|---|---|
+| `search` | `query` (string, 2–120 chars; a year in the query filters the period) | `results`, each with `id`, `title`, `url` |
+| `fetch` | `id` (a `stat_` id from `search`) | `id`, `title`, `text`, `url`, `metadata` (value, unit, scale, period, region, publisher, source sentence, source document URL, StatOrigin URL) |
+| `get_ranking` | `slug` (e.g. `crude-steel-production-by-country`) | comparable period and up to 20 ranked rows, each linked to its record |
+
+## Limits
+
+- 10,000 MCP requests per network address per day (separate from the REST API quota). Over the limit: HTTP 429 with `Retry-After`.
+- No account. See the [privacy policy](https://statorigin.org/privacy) and [terms](https://statorigin.org/terms).
+
+## License
+
+- Data: the StatOrigin compilation is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite the original publisher and the StatOrigin record.
+- This repository's documentation: MIT.

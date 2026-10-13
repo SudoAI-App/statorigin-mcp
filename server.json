@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.SudoAI-App/statorigin-mcp",
+  "title": "StatOrigin",
+  "description": "Read-only search of sourced industry statistics, each traced to its publisher and source sentence.",
+  "version": "1.0.0",
+  "websiteUrl": "https://statorigin.org/docs/mcp",
+  "repository": { "url": "https://github.com/SudoAI-App/statorigin-mcp", "source": "github" },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://statorigin.org/mcp" }
+  ]
+}
