@@ -1,0 +1,20 @@
+{
+  "name": "statorigin",
+  "displayName": "StatOrigin",
+  "description": "Sourced industry and country statistics for your agent. Search, fetch and rank records from StatOrigin, each traced to the publisher's original sentence and URL. Read-only remote MCP server, no API key needed.",
+  "version": "1.0.0",
+  "author": { "name": "StatOrigin", "email": "sudoai.dev@gmail.com" },
+  "publisher": "StatOrigin",
+  "homepage": "https://statorigin.org/docs/mcp",
+  "repository": "https://github.com/SudoAI-App/statorigin-mcp",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": ["statistics", "data", "citations", "sources", "research", "mcp"],
+  "category": "Data",
+  "tags": ["statistics", "open-data", "research", "citations"],
+  "mcpServers": {
+    "statorigin": {
+      "url": "https://statorigin.org/mcp"
+    }
+  }
+}

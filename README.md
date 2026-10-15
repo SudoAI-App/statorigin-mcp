@@ -78,3 +78,11 @@ All tools are read-only. A call returns at most 20 rows.
 
 - Data: the StatOrigin compilation is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite the original publisher and the StatOrigin record.
 - This repository's documentation: MIT.
+
+## Cursor plugin
+
+This repo is also a Cursor plugin (`.cursor-plugin/plugin.json`). It only points Cursor at the hosted, read-only MCP server `https://statorigin.org/mcp` (streamable HTTP, no auth). Tools: `search`, `fetch`, `get_ranking`.
+
+- Docs: https://statorigin.org/docs/mcp
+- Privacy: https://statorigin.org/privacy
+- Terms: https://statorigin.org/terms
