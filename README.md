@@ -1,5 +1,7 @@
 # StatOrigin MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-sudoai-app-statorigin-mcp-e9adca33/badge.svg)](https://www.tensorblock.co/mcp/servers/github-sudoai-app-statorigin-mcp-e9adca33)
+
 A public, read-only [Model Context Protocol](https://modelcontextprotocol.io) server for [StatOrigin](https://statorigin.org), a free, open archive of industry statistics. Every figure carries its publisher, its report and the sentence it was taken from.
 
 This repository holds documentation and registry metadata only. The server is hosted at **https://statorigin.org/mcp**. Full docs: https://statorigin.org/docs/mcp
